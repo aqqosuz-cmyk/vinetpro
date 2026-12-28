@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@vinetpro — Qishki Instagram Sahifasi</title>
+  <style>
+    :root {
+      --bg-dark: #071324;
+      --bg-mid: #0e2747;
+      --ice-glass: rgba(180, 225, 255, 0.11);
+      --ice-border: rgba(215, 244, 255, 0.28);
+      --ice-glow: rgba(125, 211, 252, 0.35);
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+      --ig-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --frost-accent: #7dd3fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(165, 243, 252, 0.16), transparent 40%),
+        linear-gradient(165deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #06101f 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Yuqori qismdagi muz qatlami va muz susmalari */
+    .ice-top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      background: linear-gradient(90deg, #bae6fd, #ffffff, #7dd3fc, #e0f2fe, #bae6fd);
+      box-shadow: 0 4px 20px rgba(125, 211, 252, 0.55);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .icicles {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 12px;
+      z-index: 29;
+      pointer-events: none;
+    }
+
+    .icicle {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: var(--len, 38px) solid rgba(224, 242, 254, 0.72);
+      filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.6));
+      animation: icicleShimmer 3.5s ease-in-out infinite alternate;
+    }
+
+    .icicle:nth-child(even) {
+      --len: 24px;
+      border-left-width: 5px;
+      border-right-width: 5px;
+      animation-delay: 1.2s;
+    }
+
+    .icicle:nth-child(3n) {
+      --len: 52px;
+      border-left-width: 8px;
+      border-right-width: 8px;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes icicleShimmer {
+      0% { opacity: 0.65; transform: translateY(0); }
+      100% { opacity: 1; transform: translateY(3px); }
+    }
+
+    /* Qor va kursor zarralari uchun Canvas */
+    #winterCanvas,
+    #cursorCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #winterCanvas {
+      z-index: 2;
+    }
+
+    #cursorCanvas {
+      z-index: 40;
+    }
+
+    /* Kursor markazidagi yumshoq muzli halqa */
+    .cursor-halo {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(186, 230, 253, 0.8);
+      box-shadow: 0 0 16px rgba(125, 211, 252, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 41;
+      transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
+    }
+
+    /* Asosiy konteyner */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 78px 18px 60px;
+    }
+
+    /* Muzli shisha karta */
+    .frost-card {
+      background: var(--ice-glass);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--ice-border);
+      border-radius: 26px;
+      box-shadow:
+        0 20px 50px rgba(2, 12, 27, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      padding: 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .frost-card:hover {
+      box-shadow:
+        0 24px 60px rgba(2, 12, 27, 0.78),
+        0 0 28px var(--ice-glow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Instagram profil qismi */
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .avatar-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--ig-grad);
+      box-shadow: 0 0 25px rgba(220, 39, 67, 0.35), 0 0 30px rgba(125, 211, 252, 0.4);
+      flex-shrink: 0;
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f294a, #1d4ed8);
+      border: 3px solid var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      user-select: none;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .username-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .username {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .verified-badge {
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #38bdf8;
+      color: #061324;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: var(--ig-grad);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(220, 39, 67, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-ig:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    .btn-frost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(224, 242, 254, 0.35);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-frost:hover {
+      background: rgba(186, 230, 253, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 26px;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .stats-row strong {
+      font-size: 1.08rem;
+      color: #ffffff;
+    }
+
+    .bio-text {
+      line-height: 1.55;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .bio-title {
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    /* Muzli ajratuvchi chiziq */
+    .ice-divider {
+      height: 1px;
+      margin: 26px 0 20px;
+      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.55), transparent);
+    }
+
+    /* Tablar (Posts / Reels / Winter) */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(125, 211, 252, 0.2);
+      border-color: rgba(186, 230, 253, 0.45);
+      box-shadow: 0 0 16px rgba(125, 211, 252, 0.25);
+    }
+
+    /* Instagram Postlar Galereyasi */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .post-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(224, 242, 254, 0.24);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.85));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    /* Har bir post ustida kichik qor qalpog‘i */
+    .post-tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      width: 76%;
+      height: 8px;
+      border-radius: 0 0 10px 10px;
+      background: linear-gradient(180deg, #ffffff, rgba(186, 230, 253, 0.65));
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .post-tile:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(125, 211, 252, 0.35);
+    }
+
+    .post-emoji {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .post-caption {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .post-tag {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--frost-accent);
+    }
+
+    .post-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 15, 31, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .post-tile:hover .post-overlay {
+      opacity: 1;
+    }
+
+    /* Modal oyna */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 9, 20, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(11, 31, 58, 0.92);
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(125, 211, 252, 0.25);
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: rgba(186, 230, 253, 0.75);
+    }
+
+    @media (max-width: 680px) {
+      .frost-card {
+        padding: 20px;
+      }
+      .profile-header {
+        justify-content: center;
+        text-align: center;
+      }
+      .username-row,
+      .stats-row {
+        justify-content: center;
+      }
+      .posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Muz qatlami va susmalar -->
+  <div class="ice-top-bar"></div>
+  <div class="icicles" aria-hidden="true">
+    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
+    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
+    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
+    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
+    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
+    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
+  </div>
+
+  <!-- Qor yog'ishi va sichqoncha izi kanvaslari -->
+  <canvas id="winterCanvas"></canvas>
+  <canvas id="cursorCanvas"></canvas>
+  <div class="cursor-halo" id="cursorHalo"></div>
+
+  <main class="container">
+    <section class="frost-card">
+      <!-- Instagram Profil Qismi -->
+      <div class="profile-header">
+        <div class="avatar-ring">
+          <div class="avatar-inner">VP</div>
+        </div>
+
+        <div class="profile-info">
+          <div class="username-row">
+            <h1 class="username">
+              @vinetpro
+              <span class="verified-badge" title="Tasdiqlangan profil">✓</span>
+            </h1>
+            <a
+              class="btn-ig"
+              href="https://www.instagram.com/vinetpro/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Instagramga o‘tish</span>
+            </a>
+            <button class="btn-frost" id="snowBurstBtn" type="button" title="Qor bo‘roni yuborish">
+              ❄️ Qor bo‘roni
+            </button>
+          </div>
+
+          <div class="stats-row">
+            <div><strong>48</strong> post</div>
+            <div><strong>12.4K</strong> obunachi</div>
+            <div><strong>310</strong> obuna</div>
+          </div>
+
+          <div class="bio">
+            <div class="bio-title">VINETPRO • Winter Edition ❄️🧊</div>
+            <p class="bio-text">
+              Qishki kayfiyat, kreativ kontent, reels va yangiliklar.<br />
+              Sichqonchani harakatlantiring — muz va qor zarralari sizga ergashadi! ✨
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ice-divider"></div>
+
+      <!-- Bo'limlar -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="all" type="button">Barchasi</button>
+        <button class="tab-btn" data-tab="reels" type="button">Reels</button>
+        <button class="tab-btn" data-tab="winter" type="button">Qishki Maxsus</button>
+      </div>
+
+      <!-- Postlar Galereyasi -->
+      <div class="posts-grid" id="postsGrid"></div>
+
+      <p class="footer-note">
+        @vinetpro • Qishki interaktiv sahifa — postlarni bosib batafsil ko‘ring.
+      </p>
+    </section>
+  </main>
+
+  <!-- Postni ko'rish modal oynasi -->
+  <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal" aria-label="Yopish">×</button>
+      <div id="modalEmoji" style="font-size: 3.2rem; margin-bottom: 10px;">❄️</div>
+      <h2 id="modalTitle" style="margin-bottom: 8px; font-size: 1.25rem;"></h2>
+      <p id="modalDesc" style="color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;"></p>
+      <div id="modalStats" style="margin-bottom: 18px; font-weight: 600; color: var(--frost-accent);"></div>
+      <a
+        id="modalIgLink"
+        class="btn-ig"
+        href="https://www.instagram.com/vinetpro/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagramda ko‘rish
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // 1. @vinetpro postlari (o'zingizning matn va havolalaringiz bilan yangilashingiz mumkin)
+    const postsData = [
+      {
+        id: 1,
+        type: "winter",
+        emoji: "🧊",
+        title: "Muzli Tong — #vinetpro",
+        tag: "#winter #ice #vinetpro",
+        desc: "Qishki sovuq havoda yangi g‘oyalar va kreativ kadrlar to‘plami.",
+        likes: "1.8K",
+        comments: "94"
+      },
+      {
+        id: 2,
+        type: "reels",
+        emoji: "🎬",
+        title: "Qishki Reel #01",
+        tag: "#reels #snow #trend",
+        desc: "Qor yog‘ayotgan paytda olingan dinamik video-rolik.",
+        likes: "3.4K",
+        comments: "162"
+      },
+      {
+        id: 3,
+        type: "winter",
+        emoji: "❄️",
+        title: "Birinchi Qor Kayfiyati",
+        tag: "#snowfall #mood",
+        desc: "Issiq choy va yangi loyihalar boshlanishi.",
+        likes: "2.1K",
+        comments: "78"
+      },
+      {
+        id: 4,
+        type: "reels",
+        emoji: "⚡",
+        title: "Tezkor Montaj & Effekt",
+        tag: "#edit #vinetpro",
+        desc: "Kadrlar almashinuvi va qishki ranglar korreksiyasi.",
+        likes: "2.9K",
+        comments: "115"
+      },
+      {
+        id: 5,
+        type: "winter",
+        emoji: "🏔️",
+        title: "Tog‘lardagi Muz Shamoli",
+        tag: "#frost #nature",
+        desc: "Tabiatdagi eng sokin va tiniq qish manzaralari.",
+        likes: "1.6K",
+        comments: "53"
+      },
+      {
+        id: 6,
+        type: "reels",
+        emoji: "✨",
+        title: "Yakuniy Qishki Showcase",
+        tag: "#showcase #insta",
+        desc: "@vinetpro sahifasidagi eng sara lahzalar jamlanmasi.",
+        likes: "4.2K",
+        comments: "210"
+      }
+    ];
+
+    const postsGrid = document.getElementById("postsGrid");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    function renderPosts(filter = "all") {
+      postsGrid.innerHTML = "";
+      const filtered = filter === "all"
+        ? postsData
+        : postsData.filter((p) => p.type === filter);
+
+      filtered.forEach((post) => {
+        const tile = document.createElement("article");
+        tile.className = "post-tile";
+        tile.innerHTML = `
+          <div class="post-emoji">${post.emoji}</div>
+          <div class="post-caption">${post.title}</div>
+          <div class="post-tag">${post.tag}</div>
+          <div class="post-overlay">
+            <span>❤️ ${post.likes}</span>
+            <span>💬 ${post.comments}</span>
+          </div>
+        `;
+        tile.addEventListener("click", () => openModal(post));
+        postsGrid.appendChild(tile);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPosts(btn.dataset.tab);
+      });
+    });
+
+    renderPosts();
+
+    // Modal logikasi
+    const modal = document.getElementById("postModal");
+    const closeModal = document.getElementById("closeModal");
+
+    function openModal(post) {
+      document.getElementById("modalEmoji").textContent = post.emoji;
+      document.getElementById("modalTitle").textContent = post.title;
+      document.getElementById("modalDesc").textContent = post.desc;
+      document.getElementById("modalStats").textContent = `❤️ ${post.likes} layk  •  💬 ${post.comments} izoh`;
+      modal.classList.add("open");
+    }
+
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // 2. Qor yog'ishi animatsiyasi (Canvas)
+    const snowCanvas = document.getElementById("winterCanvas");
+    const sCtx = snowCanvas.getContext("2d");
+
+    // 3. Sichqoncha (kursor) muz va qor izi animatsiyasi (Canvas)
+    const cursorCanvas = document.getElementById("cursorCanvas");
+    const cCtx = cursorCanvas.getContext("2d");
+    const cursorHalo = document.getElementById("cursorHalo");
+
+    let width = (snowCanvas.width = cursorCanvas.width = window.innerWidth);
+    let height = (snowCanvas.height = cursorCanvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = snowCanvas.width = cursorCanvas.width = window.innerWidth;
+      height = snowCanvas.height = cursorCanvas.height = window.innerHeight;
+    });
+
+    const snowflakes = [];
+    const SNOW_COUNT = 120;
+
+    function createSnowflake(burst = false) {
+      return {
+        x: Math.random() * width,
+        y: burst ? Math.random() * height : -15,
+        r: Math.random() * 3.4 + 1.2,
+        speedY: Math.random() * 1.6 + 0.7,
+        speedX: (Math.random() - 0.5) * 0.9,
+        swing: Math.random() * Math.PI * 2,
+        swingSpeed: Math.random() * 0.025 + 0.01,
+        opacity: Math.random() * 0.65 + 0.3
+      };
+    }
+
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      snowflakes.push(createSnowflake(true));
+    }
+
+    // "Qor bo'roni" tugmasi
+    document.getElementById("snowBurstBtn").addEventListener("click", () => {
+      for (let i = 0; i < 85; i++) {
+        const flake = createSnowflake(false);
+        flake.speedY *= 2.4;
+        flake.r += 1.2;
+        snowflakes.push(flake);
+      }
+      if (snowflakes.length > 260) {
+        snowflakes.splice(0, snowflakes.length - 260);
+      }
+    });
+
+    // Kursor zarralari
+    const trailParticles = [];
+    let mouseX = width / 2;
+    let mouseY = height / 2;
+    let isPointerActive = false;
+
+    function spawnCursorParticles(x, y, count = 3) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 1.8 + 0.4;
+        trailParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          size: Math.random() * 4.5 + 2,
+          alpha: 1,
+          decay: Math.random() * 0.025 + 0.018,
+          isShard: Math.random() > 0.45,
+          rot: Math.random() * Math.PI
+        });
+      }
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      isPointerActive = true;
+      cursorHalo.style.left = `${mouseX}px`;
+      cursorHalo.style.top = `${mouseY}px`;
+      spawnCursorParticles(mouseX, mouseY, 3);
+    });
+
+    window.addEventListener("pointerdown", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorHalo.style.width = "42px";
+      cursorHalo.style.height = "42px";
+      spawnCursorParticles(mouseX, mouseY, 14);
+    });
+
+    window.addEventListener("pointerup", () => {
+      cursorHalo.style.width = "28px";
+      cursorHalo.style.height = "28px";
+    });
+
+    function animate() {
+      // Qor qatlamini chizish
+      sCtx.clearRect(0, 0, width, height);
+      for (let i = 0; i < snowflakes.length; i++) {
+        const f = snowflakes[i];
+        f.swing += f.swingSpeed;
+        f.x += f.speedX + Math.sin(f.swing) * 0.55;
+        f.y += f.speedY;
+
+        if (f.y > height + 12) {
+          f.y = -12;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 12) f.x = -12;
+        if (f.x < -12) f.x = width + 12;
+
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(240, 249, 255, ${f.opacity})`;
+        sCtx.fill();
+      }
+
+      // Kursor muz/qor izlarini chizish
+      cCtx.clearRect(0, 0, width, height);
+      for (let i = trailParticles.length - 1; i >= 0; i--) {
+        const p = trailParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03; // yengil tortishish
+        p.rot += 0.06;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          trailParticles.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+
+        if (p.isShard) {
+          // Muz kristali (romb shakli)
+          cCtx.beginPath();
+          cCtx.moveTo(0, -p.size * 1.4);
+          cCtx.lineTo(p.size * 0.85, 0);
+          cCtx.lineTo(0, p.size * 1.4);
+          cCtx.lineTo(-p.size * 0.85, 0);
+          cCtx.closePath();
+          cCtx.fillStyle = "rgba(186, 230, 253, 0.9)";
+          cCtx.fill();
+        } else {
+          // Yorqin qor/muz nuqtasi
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
+          cCtx.fillStyle = "#ffffff";
+          cCtx.shadowColor = "#7dd3fc";
+          cCtx.shadowBlur = 10;
+          cCtx.fill();
+        }
+
+        cCtx.restore();
+      }
+
+      if (!isPointerActive) {
+        cursorHalo.style.opacity = "0";
+      } else {
+        cursorHalo.style.opacity = "1";
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
