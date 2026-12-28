@@ -1,869 +1,778 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@vinetpro — Qishki Instagram Sahifasi</title>
+
+  <!-- SEO: Asosiy meta teglar -->
+  <title>VinetPro — Fotograflar va Poligrafiya uchun Dasturlar hamda Telegram Botlar</title>
+  <meta name="description" content="VinetPro — fotograflar, fotostudiyalar va poligrafiya sohasi uchun ishlarni avtomatlashtiruvchi dasturlar va Telegram botlar tayyorlovchi kompaniya. Kitob chop etish, A4 ga rasm terish, harflarni alohida listga yozish hamda sertifikat va diplom yasash dasturlari." />
+  <meta name="keywords" content="VinetPro, fotograflar uchun dasturlar, poligrafiya dasturlari, A4 rasm terish, kitob chop etish dasturi, sertifikat yasash, diplom yasash, alohida listga harf yozish, telegram bot yasash, tipografiya avtomatlashtirish, O'zbekiston" />
+  <meta name="author" content="VinetPro" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph (Ijtimoiy tarmoqlar va Telegram uchun) -->
+  <meta property="og:title" content="VinetPro — Fotograflar va Poligrafiya uchun Avtomatlashtirish Dasturlari" />
+  <meta property="og:description" content="Kitob chop etish, A4 ga rasm terish, harflarni alohida listga chiqarish va sertifikat/diplom yasash dasturlari hamda maxsus Telegram botlar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vinetpro.uz/" />
+  <meta property="og:locale" content="uz_UZ" />
+  <meta name="theme-color" content="#062C22" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#041E17',
+              900: '#062C22',
+              800: '#0A3F31',
+              700: '#0E5340',
+            },
+            mint: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            gold: {
+              400: '#E5C558',
+              500: '#D4AF37',
+            },
+            surface: '#F4F7F5',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Qidiruv uchun JSON-LD Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "VinetPro",
+          "url": "https://vinetpro.uz/",
+          "description": "Fotograflar va poligrafiya sohasi uchun ishlarni avtomatlashtiradigan dasturlar hamda Telegram botlar tayyorlovchi kompaniya.",
+          "telephone": "+998908909199",
+          "sameAs": [
+            "https://www.instagram.com/vinetpro/",
+            "https://t.me/abdullohdir",
+            "https://t.me/vinetprobot"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "VinetPro Poligrafiya va Fotostudiya Dasturlari",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Windows, Telegram",
+          "provider": {
+            "@type": "Organization",
+            "name": "VinetPro"
+          },
+          "description": "Kitob chop etishga qulay dastur, A4 ga rasm terishga qulay dastur, alohida listga harflarni yozib beradigan dastur hamda sertifikat va diplom yasash dasturi."
+        }
+      ]
+    }
+  </script>
+
   <style>
-    :root {
-      --bg-dark: #071324;
-      --bg-mid: #0e2747;
-      --ice-glass: rgba(180, 225, 255, 0.11);
-      --ice-border: rgba(215, 244, 255, 0.28);
-      --ice-glow: rgba(125, 211, 252, 0.35);
-      --text-main: #f0f9ff;
-      --text-muted: #bae6fd;
-      --ig-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      --frost-accent: #7dd3fc;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    /* Maxsus animatsiyalar va dizayn effektlari */
     body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 10%, rgba(165, 243, 252, 0.16), transparent 40%),
-        linear-gradient(165deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #06101f 100%);
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #062C22;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Yuqori qismdagi muz qatlami va muz susmalari */
-    .ice-top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 18px;
-      background: linear-gradient(90deg, #bae6fd, #ffffff, #7dd3fc, #e0f2fe, #bae6fd);
-      box-shadow: 0 4px 20px rgba(125, 211, 252, 0.55);
-      z-index: 30;
-      pointer-events: none;
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    .icicles {
-      position: fixed;
-      top: 16px;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-around;
-      padding: 0 12px;
-      z-index: 29;
-      pointer-events: none;
+    /* Hero orqa fonidagi nafis geometrik to'r (grid) */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(52, 211, 153, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
 
-    .icicle {
-      width: 0;
-      height: 0;
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-      border-top: var(--len, 38px) solid rgba(224, 242, 254, 0.72);
-      filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.6));
-      animation: icicleShimmer 3.5s ease-in-out infinite alternate;
-    }
-
-    .icicle:nth-child(even) {
-      --len: 24px;
-      border-left-width: 5px;
-      border-right-width: 5px;
-      animation-delay: 1.2s;
-    }
-
-    .icicle:nth-child(3n) {
-      --len: 52px;
-      border-left-width: 8px;
-      border-right-width: 8px;
-      animation-delay: 0.6s;
-    }
-
-    @keyframes icicleShimmer {
-      0% { opacity: 0.65; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(3px); }
-    }
-
-    /* Qor va kursor zarralari uchun Canvas */
-    #winterCanvas,
-    #cursorCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    #winterCanvas {
-      z-index: 2;
-    }
-
-    #cursorCanvas {
-      z-index: 40;
-    }
-
-    /* Kursor markazidagi yumshoq muzli halqa */
-    .cursor-halo {
-      position: fixed;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(186, 230, 253, 0.8);
-      box-shadow: 0 0 16px rgba(125, 211, 252, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.35);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 41;
-      transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
-    }
-
-    /* Asosiy konteyner */
-    .container {
-      position: relative;
-      z-index: 10;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 78px 18px 60px;
-    }
-
-    /* Muzli shisha karta */
-    .frost-card {
-      background: var(--ice-glass);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--ice-border);
-      border-radius: 26px;
-      box-shadow:
-        0 20px 50px rgba(2, 12, 27, 0.65),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      padding: 28px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .frost-card:hover {
-      box-shadow:
-        0 24px 60px rgba(2, 12, 27, 0.78),
-        0 0 28px var(--ice-glow),
-        inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    /* Instagram profil qismi */
-    .profile-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .avatar-ring {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      padding: 4px;
-      background: var(--ig-grad);
-      box-shadow: 0 0 25px rgba(220, 39, 67, 0.35), 0 0 30px rgba(125, 211, 252, 0.4);
-      flex-shrink: 0;
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
+    /* Suzuvchi yumshoq yorug'lik sharlari */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -24px) scale(1.06); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-24px, 18px) scale(1.04); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 11s ease-in-out infinite;
     }
 
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0f294a, #1d4ed8);
-      border: 3px solid var(--bg-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.1rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-      user-select: none;
-    }
-
-    .profile-info {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .username-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .username {
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .verified-badge {
-      width: 20px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #38bdf8;
-      color: #061324;
-      font-size: 0.72rem;
-      font-weight: 900;
-    }
-
-    .btn-ig {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 12px;
-      background: var(--ig-grad);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(220, 39, 67, 0.35);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-ig:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter: brightness(1.08);
-    }
-
-    .btn-frost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(224, 242, 254, 0.35);
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-frost:hover {
-      background: rgba(186, 230, 253, 0.2);
-      transform: translateY(-2px);
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 26px;
-      margin-bottom: 14px;
-      font-size: 0.96rem;
-    }
-
-    .stats-row strong {
-      font-size: 1.08rem;
-      color: #ffffff;
-    }
-
-    .bio-text {
-      line-height: 1.55;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    .bio-title {
-      color: #ffffff;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    /* Muzli ajratuvchi chiziq */
-    .ice-divider {
-      height: 1px;
-      margin: 26px 0 20px;
-      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.55), transparent);
-    }
-
-    /* Tablar (Posts / Reels / Winter) */
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .tab-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .tab-btn.active,
-    .tab-btn:hover {
-      color: #ffffff;
-      background: rgba(125, 211, 252, 0.2);
-      border-color: rgba(186, 230, 253, 0.45);
-      box-shadow: 0 0 16px rgba(125, 211, 252, 0.25);
-    }
-
-    /* Instagram Postlar Galereyasi */
-    .posts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .post-tile {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(224, 242, 254, 0.24);
-      background: linear-gradient(145deg, rgba(14, 116, 144, 0.45), rgba(15, 23, 42, 0.85));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      cursor: pointer;
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    /* Har bir post ustida kichik qor qalpog‘i */
-    .post-tile::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 12%;
-      width: 76%;
-      height: 8px;
-      border-radius: 0 0 10px 10px;
-      background: linear-gradient(180deg, #ffffff, rgba(186, 230, 253, 0.65));
-      opacity: 0.85;
-      pointer-events: none;
-    }
-
-    .post-tile:hover {
-      transform: translateY(-5px) scale(1.015);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(125, 211, 252, 0.35);
-    }
-
-    .post-emoji {
-      font-size: 2.3rem;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-    }
-
-    .post-caption {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-
-    .post-tag {
-      margin-top: 6px;
-      font-size: 0.76rem;
-      color: var(--frost-accent);
-    }
-
-    .post-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(4, 15, 31, 0.78);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
+    /* Scroll bo'lganda paydo bo'lish animatsiyasi */
+    .reveal {
       opacity: 0;
-      transition: opacity 0.22s ease;
-      font-weight: 700;
-      font-size: 0.95rem;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .post-tile:hover .post-overlay {
+    .reveal.active {
       opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* Toast xabarnoma animatsiyasi */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
     }
 
-    /* Modal oyna */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 9, 20, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 60;
+    /* Modal animatsiyasi */
+    #orderModal {
+      transition: opacity 0.25s ease;
     }
-
-    .modal-backdrop.open {
-      display: flex;
+    #orderModal .modal-content {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
-
-    .modal-box {
-      max-width: 440px;
-      width: 100%;
-      background: rgba(11, 31, 58, 0.92);
-      border: 1px solid rgba(186, 230, 253, 0.4);
-      border-radius: 22px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(125, 211, 252, 0.25);
-      position: relative;
+    #orderModal.open {
+      opacity: 1;
+      pointer-events: auto;
     }
-
-    .close-btn {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .footer-note {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: rgba(186, 230, 253, 0.75);
-    }
-
-    @media (max-width: 680px) {
-      .frost-card {
-        padding: 20px;
-      }
-      .profile-header {
-        justify-content: center;
-        text-align: center;
-      }
-      .username-row,
-      .stats-row {
-        justify-content: center;
-      }
-      .posts-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
+    #orderModal.open .modal-content {
+      transform: scale(1) translateY(0);
+      opacity: 1;
     }
   </style>
 </head>
-<body>
-  <!-- Muz qatlami va susmalar -->
-  <div class="ice-top-bar"></div>
-  <div class="icicles" aria-hidden="true">
-    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
-    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
-    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
-    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
-    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
-    <div class="icicle"></div><div class="icicle"></div><div class="icicle"></div>
-  </div>
+<body class="antialiased selection:bg-mint-500 selection:text-white">
 
-  <!-- Qor yog'ishi va sichqoncha izi kanvaslari -->
-  <canvas id="winterCanvas"></canvas>
-  <canvas id="cursorCanvas"></canvas>
-  <div class="cursor-halo" id="cursorHalo"></div>
+  <!-- ==================== 1. YOPISHQOQ NAVIGATSIYA (STICKY NAVBAR) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-forest-900/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 py-2">
+        <!-- Logo (Yangi kesilgan transparent logotip) -->
+        <a href="#asosiy" class="flex items-center gap-3 group" aria-label="VinetPro bosh sahifa">
+          <div class="flex items-center gap-2 group-hover:scale-102 transition-transform duration-200">
+            <img src="logo-transparent.png" alt="VinetPro Logo" class="h-14 w-auto object-contain" />
+            <div class="hidden sm:flex flex-col text-left leading-none">
+              <span class="font-display font-extrabold text-lg tracking-tight text-white">Vinet<span class="text-mint-400">Pro</span></span>
+              <span class="text-[9px] text-white/50 tracking-widest mt-0.5">POLIGRAFIYA</span>
+            </div>
+          </div>
+        </a>
 
-  <main class="container">
-    <section class="frost-card">
-      <!-- Instagram Profil Qismi -->
-      <div class="profile-header">
-        <div class="avatar-ring">
-          <div class="avatar-inner">VP</div>
+        <!-- Desktop menyu -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+          <a href="#asosiy" class="hover:text-mint-400 transition-colors">Asosiy</a>
+          <a href="#dasturlar" class="hover:text-mint-400 transition-colors">Dasturlar</a>
+          <a href="#afzalliklar" class="hover:text-mint-400 transition-colors">Afzalliklar</a>
+          <a href="#aloqa" class="hover:text-mint-400 transition-colors">Aloqa</a>
+        </nav>
+
+        <!-- O'ng tugma (CTA) -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openOrderModal('Telegram Bot (@vinetprobot)')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 font-semibold text-sm transition-all shadow-lg shadow-mint-500/25 hover:-translate-y-0.5 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            </svg>
+            @vinetprobot
+          </button>
         </div>
 
-        <div class="profile-info">
-          <div class="username-row">
-            <h1 class="username">
-              @vinetpro
-              <span class="verified-badge" title="Tasdiqlangan profil">✓</span>
-            </h1>
-            <a
-              class="btn-ig"
-              href="https://www.instagram.com/vinetpro/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Instagramga o‘tish</span>
+        <!-- Mobil menyu tugmasi -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors" aria-label="Menyuni ochish">
+          <svg id="menuOpenIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuCloseIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobil menyu ro'yxati -->
+      <div id="mobileMenu" class="md:hidden hidden pb-4 pt-2 border-t border-white/10 space-y-2">
+        <a href="#asosiy" class="block px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 font-medium">Asosiy</a>
+        <a href="#dasturlar" class="block px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 font-medium">Dasturlar</a>
+        <a href="#afzalliklar" class="block px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 font-medium">Afzalliklar</a>
+        <a href="#aloqa" class="block px-3 py-2.5 rounded-lg text-white/90 hover:bg-white/10 font-medium">Aloqa</a>
+        <button onclick="openOrderModal('Telegram Bot (@vinetprobot)')" class="w-full mt-2 px-4 py-3 rounded-xl bg-mint-500 text-forest-950 font-semibold text-sm flex items-center justify-center gap-2">
+          Botga o‘tish (@vinetprobot)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ASOSIY BO'LIM (HERO SECTION) ==================== -->
+  <section id="asosiy" class="relative min-h-screen flex items-center pt-28 pb-20 bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white overflow-hidden">
+    <!-- Fon naqshlari va suzuvchi yorug'liklar -->
+    <div class="absolute inset-0 hero-grid opacity-60 pointer-events-none"></div>
+    <div class="absolute top-1/4 -left-24 w-80 h-80 rounded-full bg-mint-500/20 blur-3xl animate-float-slow pointer-events-none"></div>
+    <div class="absolute bottom-10 -right-24 w-96 h-96 rounded-full bg-gold-500/15 blur-3xl animate-float-reverse pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl mx-auto text-center">
+        <!-- Nishon (Badge) -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-mint-400/30 backdrop-blur-sm text-xs sm:text-sm font-medium text-mint-400 mb-6 reveal active">
+          <span class="w-2 h-2 rounded-full bg-mint-400 animate-pulse"></span>
+          Fotograflar va poligrafiya uchun aqlli yechimlar
+        </div>
+
+        <!-- Asosiy sarlavha -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight mb-6 reveal active">
+          Fotografiya va poligrafiya ishlarini
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-mint-400 via-emerald-300 to-gold-400">
+            avtomatlashtiring va tezlashtiring
+          </span>
+        </h1>
+
+        <!-- Qisqa tavsif -->
+        <p class="text-base sm:text-lg lg:text-xl text-white/75 leading-relaxed mb-10 max-w-2xl mx-auto reveal active">
+          <strong class="text-white">VinetPro</strong> — fotostudiyalar, tipografiya va poligrafiya ustalari uchun vaqtni tejaydigan maxsus dasturlar hamda Telegram botlar tayyorlovchi kompaniya.
+        </p>
+
+        <!-- Tugmalar -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active">
+          <a href="#dasturlar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 font-bold text-base transition-all shadow-xl shadow-mint-500/25 hover:-translate-y-0.5">
+            Dasturlarni ko‘rish
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#aloqa" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base backdrop-blur-sm transition-all hover:-translate-y-0.5">
+            Botga o‘tish (@vinetprobot)
+          </a>
+        </div>
+
+        <!-- Qisqa statistika ko'rsatkichlari -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-14 pt-10 border-t border-white/10 max-w-2xl mx-auto reveal active">
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-mint-400">10x</div>
+            <div class="text-xs sm:text-sm text-white/65 mt-1">Tezroq tayyorlash</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-gold-400">4+</div>
+            <div class="text-xs sm:text-sm text-white/65 mt-1">Tayyor dasturlar</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">24/7</div>
+            <div class="text-xs sm:text-sm text-white/65 mt-1">Bot orqali yordam</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. DASTURLAR / MAHSULOTLAR BO'LIMI ==================== -->
+  <section id="dasturlar" class="py-20 sm:py-28 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Bo'lim sarlavhasi -->
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-mint-600 bg-mint-500/10 px-3.5 py-1.5 rounded-full mb-3">
+          Tayyor mahsulotlar
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900 mb-4">
+          Ishingizni yengillashtiruvchi dasturlarimiz
+        </h2>
+        <p class="text-forest-900/70 text-base sm:text-lg">
+          Fotograflar va poligrafiya sohasi vakillari uchun sinovdan o‘tgan, qulay va tezkor dasturiy yechimlar.
+        </p>
+      </div>
+
+      <!-- 4 ta dastur kartochkasi -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Kartochka 1: Kitob chop etish -->
+        <div class="group bg-white rounded-3xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-xl hover:shadow-forest-900/5 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between reveal reveal-delay-1">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 text-mint-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900 mb-3">
+              Kitob chop etishga qulay dastur
+            </h3>
+            <p class="text-forest-900/70 leading-relaxed mb-6">
+              Sahifalarni avtomatik terish, ikki tomonlama chop etishga tartiblash va pechatga bir necha soniyada aniq tayyorlangan.
+            </p>
+          </div>
+          <button onclick="openOrderModal('Kitob chop etishga qulay dastur')" class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+            Buyurtma berish
+            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Kartochka 2: A4 ga rasm terish -->
+        <div class="group bg-white rounded-3xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-xl hover:shadow-forest-900/5 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between reveal reveal-delay-2">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 text-mint-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900 mb-3">
+              A4 ga rasm terishga qulay dastur
+            </h3>
+            <p class="text-forest-900/70 leading-relaxed mb-6">
+              Bir necha rasmlarni A4 formatda tez, aniq o‘lchamda va chiroyli maketlarda joylashtirib, sifatli chop etishga tayyorlangan.
+            </p>
+          </div>
+          <button onclick="openOrderModal('A4 ga rasm terishga qulay dastur')" class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+            Buyurtma berish
+            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Kartochka 3: Alohida listga harflarni yozib beradigan dastur -->
+        <div class="group bg-white rounded-3xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-xl hover:shadow-forest-900/5 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between reveal reveal-delay-3">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 text-mint-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900 mb-3">
+              Alohida listga harflarni yozib beradigan dastur
+            </h3>
+            <p class="text-forest-900/70 leading-relaxed mb-6">
+              Katta yozuvlar, bezakli tabriklar va bannerlar uchun har bir harfni alohida varaqlarga avtomatik ajratib chop etishga tayyorlangan.
+            </p>
+          </div>
+          <button onclick="openOrderModal('Alohida listga harflarni yozib beradigan dastur')" class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+            Buyurtma berish
+            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Kartochka 4: Sertifikat va diplom yasash -->
+        <div class="group bg-white rounded-3xl p-7 sm:p-8 border border-forest-900/10 shadow-sm hover:shadow-xl hover:shadow-forest-900/5 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between reveal reveal-delay-4">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-forest-900 text-gold-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-forest-900 mb-3">
+              Sertifikat va diplomlarni yasab beradigan dastur
+            </h3>
+            <p class="text-forest-900/70 leading-relaxed mb-6">
+              O‘nlab yoki yuzlab ishtirokchilar uchun ismlarni avtomatik almashtirib, ommaviy va tez sertifikat hamda diplom tayyorlangan.
+            </p>
+          </div>
+          <button onclick="openOrderModal('Sertifikat va diplomlarni yasab beradigan dastur')" class="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+            Buyurtma berish
+            <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. AFZALLIKLAR BO'LIMI ==================== -->
+  <section id="afzalliklar" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-mint-600 bg-mint-500/10 px-3.5 py-1.5 rounded-full mb-3">
+          Nega aynan VinetPro?
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forest-900">
+          Bizning asosiy afzalliklarimiz
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-surface border border-forest-900/5 hover:border-mint-500/40 transition-colors reveal reveal-delay-1">
+          <div class="w-12 h-12 rounded-xl bg-mint-500/15 text-mint-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-900 mb-2">Vaqtni tejash</h3>
+          <p class="text-sm text-forest-900/70 leading-relaxed">Soatlab qo‘lda bajariladigan takroriy ishlarni bir necha daqiqada tugating.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-forest-900/5 hover:border-mint-500/40 transition-colors reveal reveal-delay-2">
+          <div class="w-12 h-12 rounded-xl bg-mint-500/15 text-mint-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-900 mb-2">Xatolarni kamaytirish</h3>
+          <p class="text-sm text-forest-900/70 leading-relaxed">Avtomatik hisob-kitob va terish orqali chop etishdagi xatolar oldi olinadi.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-forest-900/5 hover:border-mint-500/40 transition-colors reveal reveal-delay-3">
+          <div class="w-12 h-12 rounded-xl bg-mint-500/15 text-mint-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-900 mb-2">Oson interfeys</h3>
+          <p class="text-sm text-forest-900/70 leading-relaxed">Murakkab sozlamalarsiz, har qanday xodim tez tushunib ishlay oladigan qulaylik.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-surface border border-forest-900/5 hover:border-mint-500/40 transition-colors reveal reveal-delay-4">
+          <div class="w-12 h-12 rounded-xl bg-mint-500/15 text-mint-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-900 mb-2">Doimiy qo‘llab-quvvatlash</h3>
+          <p class="text-sm text-forest-900/70 leading-relaxed">Savol va takliflaringiz bo‘yicha Telegram orqali tezkor yordam ko‘rsatamiz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. MAXSUS BOT VA DASTUR BANNERI ==================== -->
+  <section class="py-12 sm:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-3xl bg-gradient-to-r from-forest-900 via-forest-800 to-forest-900 p-8 sm:p-12 lg:p-14 overflow-hidden shadow-2xl shadow-forest-900/15 reveal">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-mint-500/20 blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold-400 mb-3">
+              Individual buyurtmalar
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white mb-4">
+              Sizning biznesingiz uchun maxsus Telegram bot yoki dastur kerakmi?
+            </h2>
+            <p class="text-white/75 text-base sm:text-lg leading-relaxed">
+              Fotostudiya yoki tipografiyangizning o‘ziga xos jarayonlariga moslashtirilgan avtomatlashtirish tizimlari va Telegram botlarni noldan ishlab chiqamiz.
+            </p>
+          </div>
+          <button onclick="openOrderModal('Maxsus Telegram bot yoki dastur buyurtmasi')" class="shrink-0 w-full sm:w-auto px-8 py-4 rounded-xl bg-mint-500 hover:bg-mint-400 text-forest-950 font-bold text-base transition-all shadow-lg shadow-mint-500/25 hover:-translate-y-0.5 cursor-pointer">
+            Loyihani muhokama qilish
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. ALOQA VA FOOTER BO'LIMI ==================== -->
+  <footer id="aloqa" class="bg-forest-950 text-white pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+        <!-- Chap qism: Kompaniya haqida va Logo -->
+        <div class="lg:col-span-5 reveal">
+          <div class="flex items-center gap-3 mb-5">
+            <img src="logo-transparent.png" alt="VinetPro Logo" class="h-14 w-auto object-contain" />
+            <div class="flex flex-col text-left leading-none">
+              <span class="font-display font-extrabold text-2xl tracking-tight text-white">
+                Vinet<span class="text-mint-400">Pro</span>
+              </span>
+              <span class="text-[10px] text-white/50 tracking-widest mt-1">KOMPYUTER XIZMATLARI · POLIGRAFIYA</span>
+            </div>
+          </div>
+          <p class="text-white/70 leading-relaxed max-w-md mb-6">
+            Fotograflar va poligrafiya sohasi uchun zamonaviy dasturlar hamda Telegram botlar tayyorlovchi ishonchli texnologik hamkoringiz.
+          </p>
+        </div>
+
+        <!-- O'ng qism: Aloqa kartochkalari -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal">
+          <!-- Telefon -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3 hover:border-mint-400/40 transition-colors">
+            <a href="tel:+998908909199" class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-mint-500/15 text-mint-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-white/50">Telefon</div>
+                <div class="font-semibold text-sm sm:text-base text-white truncate">+998 90 890 91 99</div>
+              </div>
             </a>
-            <button class="btn-frost" id="snowBurstBtn" type="button" title="Qor bo‘roni yuborish">
-              ❄️ Qor bo‘roni
+            <button onclick="copyText('+998 90 890 91 99')" class="p-2 rounded-lg hover:bg-white/10 text-white/60 hover:text-mint-400 transition-colors cursor-pointer" title="Nusxa olish">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
             </button>
           </div>
 
-          <div class="stats-row">
-            <div><strong>48</strong> post</div>
-            <div><strong>12.4K</strong> obunachi</div>
-            <div><strong>310</strong> obuna</div>
+          <!-- Instagram -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3 hover:border-mint-400/40 transition-colors">
+            <a href="https://www.instagram.com/vinetpro/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-mint-500/15 text-mint-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-white/50">Instagram</div>
+                <div class="font-semibold text-sm sm:text-base text-white truncate">@vinetpro</div>
+              </div>
+            </a>
+            <button onclick="copyText('https://www.instagram.com/vinetpro/')" class="p-2 rounded-lg hover:bg-white/10 text-white/60 hover:text-mint-400 transition-colors cursor-pointer" title="Nusxa olish">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </button>
           </div>
 
-          <div class="bio">
-            <div class="bio-title">VINETPRO • Winter Edition ❄️🧊</div>
-            <p class="bio-text">
-              Qishki kayfiyat, kreativ kontent, reels va yangiliklar.<br />
-              Sichqonchani harakatlantiring — muz va qor zarralari sizga ergashadi! ✨
-            </p>
+          <!-- Telegram -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3 hover:border-mint-400/40 transition-colors">
+            <a href="https://t.me/abdullohdir" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-mint-500/15 text-mint-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-white/50">Telegram</div>
+                <div class="font-semibold text-sm sm:text-base text-white truncate">@abdullohdir</div>
+              </div>
+            </a>
+            <button onclick="copyText('@abdullohdir')" class="p-2 rounded-lg hover:bg-white/10 text-white/60 hover:text-mint-400 transition-colors cursor-pointer" title="Nusxa olish">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Telegram bot -->
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3 hover:border-mint-400/40 transition-colors">
+            <a href="https://t.me/vinetprobot" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-white/50">Telegram bot</div>
+                <div class="font-semibold text-sm sm:text-base text-white truncate">@vinetprobot</div>
+              </div>
+            </a>
+            <button onclick="copyText('@vinetprobot')" class="p-2 rounded-lg hover:bg-white/10 text-white/60 hover:text-mint-400 transition-colors cursor-pointer" title="Nusxa olish">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
 
-      <div class="ice-divider"></div>
+      <!-- Mualliflik huquqi -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/50">
+        <p>© 2026 VinetPro. Barcha huquqlar himoyalangan.</p>
+        <p>Fotograflar va poligrafiya uchun tayyorlangan.</p>
+      </div>
+    </div>
+  </footer>
 
-      <!-- Bo'limlar -->
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="all" type="button">Barchasi</button>
-        <button class="tab-btn" data-tab="reels" type="button">Reels</button>
-        <button class="tab-btn" data-tab="winter" type="button">Qishki Maxsus</button>
+  <!-- ==================== BUYURTMA VA ALOQA MODALI ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-950/75 backdrop-blur-sm opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl transform scale-95 translate-y-4 opacity-0 relative">
+      <!-- Yopish tugmasi -->
+      <button onclick="closeOrderModal()" class="absolute top-5 right-5 p-2 rounded-full text-forest-900/50 hover:text-forest-900 hover:bg-surface transition-colors cursor-pointer" aria-label="Yopish">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-mint-500/15 text-mint-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
       </div>
 
-      <!-- Postlar Galereyasi -->
-      <div class="posts-grid" id="postsGrid"></div>
-
-      <p class="footer-note">
-        @vinetpro • Qishki interaktiv sahifa — postlarni bosib batafsil ko‘ring.
+      <h3 id="modalTitle" class="font-display font-bold text-xl text-forest-900 mb-1">
+        Buyurtma berish
+      </h3>
+      <p id="modalProductName" class="text-sm font-medium text-mint-600 mb-5">
+        VinetPro dasturi
       </p>
-    </section>
-  </main>
+      <p class="text-sm text-forest-900/70 mb-5">
+        Quyidagi manzillar orqali biz bilan bog‘laning yoki bir marta bosib nusxa oling:
+      </p>
 
-  <!-- Postni ko'rish modal oynasi -->
-  <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button class="close-btn" id="closeModal" aria-label="Yopish">×</button>
-      <div id="modalEmoji" style="font-size: 3.2rem; margin-bottom: 10px;">❄️</div>
-      <h2 id="modalTitle" style="margin-bottom: 8px; font-size: 1.25rem;"></h2>
-      <p id="modalDesc" style="color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;"></p>
-      <div id="modalStats" style="margin-bottom: 18px; font-weight: 600; color: var(--frost-accent);"></div>
-      <a
-        id="modalIgLink"
-        class="btn-ig"
-        href="https://www.instagram.com/vinetpro/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Instagramda ko‘rish
-      </a>
+      <div class="space-y-3">
+        <!-- Telegram Admin -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface border border-forest-900/10">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-forest-900/50 font-semibold">Telegram</div>
+            <div class="font-bold text-forest-900">@abdullohdir</div>
+          </div>
+          <button onclick="copyText('@abdullohdir')" class="px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Nusxa olish
+          </button>
+        </div>
+
+        <!-- Telegram Bot -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface border border-forest-900/10">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-forest-900/50 font-semibold">Telegram Bot</div>
+            <div class="font-bold text-forest-900">@vinetprobot</div>
+          </div>
+          <button onclick="copyText('@vinetprobot')" class="px-3.5 py-2 rounded-lg bg-mint-500 hover:bg-mint-400 text-forest-950 text-xs font-bold transition-colors cursor-pointer">
+            Nusxa olish
+          </button>
+        </div>
+
+        <!-- Telefon -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-surface border border-forest-900/10">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-forest-900/50 font-semibold">Telefon</div>
+            <a href="tel:+998908909199" class="font-bold text-forest-900 hover:text-mint-600">+998 90 890 91 99</a>
+          </div>
+          <button onclick="copyText('+998 90 890 91 99')" class="px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+            Nusxa olish
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- ==================== TOAST XABARNOMA ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[60] px-5 py-3 rounded-full bg-forest-900 text-white text-sm font-semibold shadow-2xl border border-mint-400/40 flex items-center gap-2">
+    <svg class="w-4 h-4 text-mint-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">Nusxa olindi!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // 1. @vinetpro postlari (o'zingizning matn va havolalaringiz bilan yangilashingiz mumkin)
-    const postsData = [
-      {
-        id: 1,
-        type: "winter",
-        emoji: "🧊",
-        title: "Muzli Tong — #vinetpro",
-        tag: "#winter #ice #vinetpro",
-        desc: "Qishki sovuq havoda yangi g‘oyalar va kreativ kadrlar to‘plami.",
-        likes: "1.8K",
-        comments: "94"
-      },
-      {
-        id: 2,
-        type: "reels",
-        emoji: "🎬",
-        title: "Qishki Reel #01",
-        tag: "#reels #snow #trend",
-        desc: "Qor yog‘ayotgan paytda olingan dinamik video-rolik.",
-        likes: "3.4K",
-        comments: "162"
-      },
-      {
-        id: 3,
-        type: "winter",
-        emoji: "❄️",
-        title: "Birinchi Qor Kayfiyati",
-        tag: "#snowfall #mood",
-        desc: "Issiq choy va yangi loyihalar boshlanishi.",
-        likes: "2.1K",
-        comments: "78"
-      },
-      {
-        id: 4,
-        type: "reels",
-        emoji: "⚡",
-        title: "Tezkor Montaj & Effekt",
-        tag: "#edit #vinetpro",
-        desc: "Kadrlar almashinuvi va qishki ranglar korreksiyasi.",
-        likes: "2.9K",
-        comments: "115"
-      },
-      {
-        id: 5,
-        type: "winter",
-        emoji: "🏔️",
-        title: "Tog‘lardagi Muz Shamoli",
-        tag: "#frost #nature",
-        desc: "Tabiatdagi eng sokin va tiniq qish manzaralari.",
-        likes: "1.6K",
-        comments: "53"
-      },
-      {
-        id: 6,
-        type: "reels",
-        emoji: "✨",
-        title: "Yakuniy Qishki Showcase",
-        tag: "#showcase #insta",
-        desc: "@vinetpro sahifasidagi eng sara lahzalar jamlanmasi.",
-        likes: "4.2K",
-        comments: "210"
-      }
-    ];
+    // 1. Mobil menyuni ochish va yopish
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
 
-    const postsGrid = document.getElementById("postsGrid");
-    const tabButtons = document.querySelectorAll(".tab-btn");
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuOpenIcon.classList.toggle('hidden', isHidden);
+      menuCloseIcon.classList.toggle('hidden', !isHidden);
+    });
 
-    function renderPosts(filter = "all") {
-      postsGrid.innerHTML = "";
-      const filtered = filter === "all"
-        ? postsData
-        : postsData.filter((p) => p.type === filter);
-
-      filtered.forEach((post) => {
-        const tile = document.createElement("article");
-        tile.className = "post-tile";
-        tile.innerHTML = `
-          <div class="post-emoji">${post.emoji}</div>
-          <div class="post-caption">${post.title}</div>
-          <div class="post-tag">${post.tag}</div>
-          <div class="post-overlay">
-            <span>❤️ ${post.likes}</span>
-            <span>💬 ${post.comments}</span>
-          </div>
-        `;
-        tile.addEventListener("click", () => openModal(post));
-        postsGrid.appendChild(tile);
-      });
-    }
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderPosts(btn.dataset.tab);
+    // Mobil menyudan havola bosilganda yopilishi
+    mobileMenu.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
       });
     });
 
-    renderPosts();
-
-    // Modal logikasi
-    const modal = document.getElementById("postModal");
-    const closeModal = document.getElementById("closeModal");
-
-    function openModal(post) {
-      document.getElementById("modalEmoji").textContent = post.emoji;
-      document.getElementById("modalTitle").textContent = post.title;
-      document.getElementById("modalDesc").textContent = post.desc;
-      document.getElementById("modalStats").textContent = `❤️ ${post.likes} layk  •  💬 ${post.comments} izoh`;
-      modal.classList.add("open");
-    }
-
-    closeModal.addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
-    });
-
-    // 2. Qor yog'ishi animatsiyasi (Canvas)
-    const snowCanvas = document.getElementById("winterCanvas");
-    const sCtx = snowCanvas.getContext("2d");
-
-    // 3. Sichqoncha (kursor) muz va qor izi animatsiyasi (Canvas)
-    const cursorCanvas = document.getElementById("cursorCanvas");
-    const cCtx = cursorCanvas.getContext("2d");
-    const cursorHalo = document.getElementById("cursorHalo");
-
-    let width = (snowCanvas.width = cursorCanvas.width = window.innerWidth);
-    let height = (snowCanvas.height = cursorCanvas.height = window.innerHeight);
-
-    window.addEventListener("resize", () => {
-      width = snowCanvas.width = cursorCanvas.width = window.innerWidth;
-      height = snowCanvas.height = cursorCanvas.height = window.innerHeight;
-    });
-
-    const snowflakes = [];
-    const SNOW_COUNT = 120;
-
-    function createSnowflake(burst = false) {
-      return {
-        x: Math.random() * width,
-        y: burst ? Math.random() * height : -15,
-        r: Math.random() * 3.4 + 1.2,
-        speedY: Math.random() * 1.6 + 0.7,
-        speedX: (Math.random() - 0.5) * 0.9,
-        swing: Math.random() * Math.PI * 2,
-        swingSpeed: Math.random() * 0.025 + 0.01,
-        opacity: Math.random() * 0.65 + 0.3
-      };
-    }
-
-    for (let i = 0; i < SNOW_COUNT; i++) {
-      snowflakes.push(createSnowflake(true));
-    }
-
-    // "Qor bo'roni" tugmasi
-    document.getElementById("snowBurstBtn").addEventListener("click", () => {
-      for (let i = 0; i < 85; i++) {
-        const flake = createSnowflake(false);
-        flake.speedY *= 2.4;
-        flake.r += 1.2;
-        snowflakes.push(flake);
-      }
-      if (snowflakes.length > 260) {
-        snowflakes.splice(0, snowflakes.length - 260);
-      }
-    });
-
-    // Kursor zarralari
-    const trailParticles = [];
-    let mouseX = width / 2;
-    let mouseY = height / 2;
-    let isPointerActive = false;
-
-    function spawnCursorParticles(x, y, count = 3) {
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 1.8 + 0.4;
-        trailParticles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.5,
-          size: Math.random() * 4.5 + 2,
-          alpha: 1,
-          decay: Math.random() * 0.025 + 0.018,
-          isShard: Math.random() > 0.45,
-          rot: Math.random() * Math.PI
-        });
-      }
-    }
-
-    window.addEventListener("pointermove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      isPointerActive = true;
-      cursorHalo.style.left = `${mouseX}px`;
-      cursorHalo.style.top = `${mouseY}px`;
-      spawnCursorParticles(mouseX, mouseY, 3);
-    });
-
-    window.addEventListener("pointerdown", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorHalo.style.width = "42px";
-      cursorHalo.style.height = "42px";
-      spawnCursorParticles(mouseX, mouseY, 14);
-    });
-
-    window.addEventListener("pointerup", () => {
-      cursorHalo.style.width = "28px";
-      cursorHalo.style.height = "28px";
-    });
-
-    function animate() {
-      // Qor qatlamini chizish
-      sCtx.clearRect(0, 0, width, height);
-      for (let i = 0; i < snowflakes.length; i++) {
-        const f = snowflakes[i];
-        f.swing += f.swingSpeed;
-        f.x += f.speedX + Math.sin(f.swing) * 0.55;
-        f.y += f.speedY;
-
-        if (f.y > height + 12) {
-          f.y = -12;
-          f.x = Math.random() * width;
-        }
-        if (f.x > width + 12) f.x = -12;
-        if (f.x < -12) f.x = width + 12;
-
-        sCtx.beginPath();
-        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        sCtx.fillStyle = `rgba(240, 249, 255, ${f.opacity})`;
-        sCtx.fill();
-      }
-
-      // Kursor muz/qor izlarini chizish
-      cCtx.clearRect(0, 0, width, height);
-      for (let i = trailParticles.length - 1; i >= 0; i--) {
-        const p = trailParticles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.03; // yengil tortishish
-        p.rot += 0.06;
-        p.alpha -= p.decay;
-
-        if (p.alpha <= 0) {
-          trailParticles.splice(i, 1);
-          continue;
-        }
-
-        cCtx.save();
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate(p.rot);
-        cCtx.globalAlpha = Math.max(0, p.alpha);
-
-        if (p.isShard) {
-          // Muz kristali (romb shakli)
-          cCtx.beginPath();
-          cCtx.moveTo(0, -p.size * 1.4);
-          cCtx.lineTo(p.size * 0.85, 0);
-          cCtx.lineTo(0, p.size * 1.4);
-          cCtx.lineTo(-p.size * 0.85, 0);
-          cCtx.closePath();
-          cCtx.fillStyle = "rgba(186, 230, 253, 0.9)";
-          cCtx.fill();
-        } else {
-          // Yorqin qor/muz nuqtasi
-          cCtx.beginPath();
-          cCtx.arc(0, 0, p.size * 0.65, 0, Math.PI * 2);
-          cCtx.fillStyle = "#ffffff";
-          cCtx.shadowColor = "#7dd3fc";
-          cCtx.shadowBlur = 10;
-          cCtx.fill();
-        }
-
-        cCtx.restore();
-      }
-
-      if (!isPointerActive) {
-        cursorHalo.style.opacity = "0";
+    // 2. Scroll qilganda navbar soya effekti
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('shadow-xl', 'shadow-forest-950/30', 'bg-forest-950/95');
+        navbar.classList.remove('bg-forest-900/85');
       } else {
-        cursorHalo.style.opacity = "1";
+        navbar.classList.remove('shadow-xl', 'shadow-forest-950/30', 'bg-forest-950/95');
+        navbar.classList.add('bg-forest-900/85');
       }
+    });
 
-      requestAnimationFrame(animate);
+    // 3. IntersectionObserver — elementlarning silliq paydo bo'lish animatsiyasi
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // 4. Buyurtma modalini boshqarish
+    const orderModal = document.getElementById('orderModal');
+    const modalProductName = document.getElementById('modalProductName');
+
+    function openOrderModal(productName) {
+      modalProductName.textContent = productName;
+      orderModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
-    animate();
+    function closeOrderModal() {
+      orderModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Modal tashqarisini bosganda yopish
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) {
+        closeOrderModal();
+      }
+    });
+
+    // Escape tugmasi bosilganda modalni yopish
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && orderModal.classList.contains('open')) {
+        closeOrderModal();
+      }
+    });
+
+    // 5. Nusxa olish (iFrame muhitida ham ishonchli ishlashi uchun document.execCommand ishlatildi)
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.focus();
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Nusxa olindi: ' + text);
+      } catch (err) {
+        showToast('Nusxa olib bo‘lmadi');
+      }
+      document.body.removeChild(tempInput);
+    }
   </script>
 </body>
 </html>
